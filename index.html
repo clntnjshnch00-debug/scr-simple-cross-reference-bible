@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <title>SCR — Simple Cross Reference Bible</title>
+  <meta name="description" content="A simple Bible reader with curated cross-references.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="SCR home">
+      <span class="brand-mark">SCR</span>
+      <span><strong>Simple Cross Reference Bible</strong><small>Read · Compare · Connect</small></span>
+    </a>
+    <div class="top-actions">
+      <button id="bookmarksBtn" class="quiet-btn" type="button" title="Bookmarks">☆ <span>Saved</span></button>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle dark mode">☾</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="main-column">
+      <div class="intro">
+        <div>
+          <p class="eyebrow">SCRIPTURE STUDY</p>
+          <h1>Read the Bible.<br><em>Follow the connections.</em></h1>
+          <p class="subheading">A clean, focused space for reading and exploring related passages.</p>
+        </div>
+      </div>
+
+      <section class="reader-card panel">
+        <div class="reader-toolbar">
+          <div class="selectors">
+            <label>BOOK<select id="bookSelect" aria-label="Select Bible book"></select></label>
+            <label>CHAPTER<select id="chapterSelect" aria-label="Select chapter"></select></label>
+          </div>
+          <label class="version-label">TRANSLATION
+            <select id="versionSelect" aria-label="Select translation">
+              <option value="kjv">King James Version (KJV)</option>
+              <option value="nasb" disabled>NASB — available after permission</option>
+            </select>
+          </label>
+        </div>
+        <div class="chapter-heading">
+          <div><p class="eyebrow">NOW READING</p><h2 id="chapterTitle">Genesis 1</h2></div>
+          <div class="chapter-nav">
+            <button id="prevChapter" class="outline-btn" type="button">← <span>Previous</span></button>
+            <button id="nextChapter" class="outline-btn" type="button"><span>Next</span> →</button>
+          </div>
+        </div>
+        <div id="notice" class="notice" role="status">Loading Scripture…</div>
+        <div id="verses" class="verses" aria-live="polite"></div>
+        <p class="source-note">KJV text is public domain. Chapter text is loaded from bible-api.com. An internet connection is required.</p>
+      </section>
+    </section>
+
+    <aside class="side-column">
+      <section class="panel search-panel">
+        <p class="eyebrow">FIND SCRIPTURE</p>
+        <h2>Search the Bible</h2>
+        <form id="searchForm" class="search-form">
+          <input id="searchInput" type="search" placeholder="e.g. John 3:16 or faith" aria-label="Search reference or current chapter">
+          <button class="primary-btn" type="submit">Search</button>
+        </form>
+        <p class="helper">Enter a Bible reference, or search words in the chapter currently open.</p>
+        <div id="searchResults" class="results"></div>
+      </section>
+
+      <section class="panel reference-panel">
+        <div class="panel-heading"><div><p class="eyebrow">SCRIPTURE LINKS</p><h2>Cross-references</h2></div><span class="link-icon">↗</span></div>
+        <p class="helper">Select a verse in the reader to discover related passages.</p>
+        <div id="referenceContent" class="reference-content">
+          <div class="empty-state">Choose a verse to see its connections.</div>
+        </div>
+      </section>
+
+      <section class="panel saved-panel" id="savedPanel">
+        <p class="eyebrow">YOUR STUDY LIST</p><h2>Bookmarks</h2>
+        <div id="bookmarkList" class="bookmark-list"><p class="helper">No saved verses yet.</p></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer><span>SCR · Simple Cross Reference Bible</span><span>Built for thoughtful Bible study</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
